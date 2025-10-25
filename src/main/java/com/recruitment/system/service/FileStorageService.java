@@ -68,12 +68,7 @@ public class FileStorageService {
             Path destinationFile = userDir.resolve(filename)
                     .normalize().toAbsolutePath();
 
-            // We can remove the debug lines now
-
-            // --- HERE IS THE FIX ---
-            // We must normalize userDir's path to match the normalized destinationFile's parent path.
             if (!destinationFile.getParent().equals(userDir.toAbsolutePath().normalize())) {
-                // --- END OF FIX ---
 
                 // This error should be impossible now.
                 throw new RuntimeException("Cannot store file outside current directory. Path comparison failed.");

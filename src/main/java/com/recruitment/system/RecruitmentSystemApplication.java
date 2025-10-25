@@ -15,8 +15,6 @@ public class RecruitmentSystemApplication implements CommandLineRunner {
     public static void main(String[] args) {
         SpringApplication.run(RecruitmentSystemApplication.class, args);
     }
-
-    // This method initializes the file upload directory on startup.
     @Override
     public void run(String... arg) throws Exception {
         fileStorageService.init();

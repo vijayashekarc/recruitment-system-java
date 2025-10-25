@@ -78,17 +78,15 @@ public class UserService {
         // 1. Store the file
         String filePath = fileStorageService.store(file, user.getId());
 
-        // 2. Parse the file
-        ResumeParseResponse parsedData = resumeParsingService.parseResume(file);
 
-        // 3. Find existing profile or create new
-        Profile profile = user.getProfile();
+        ResumeParseResponse parsedData = resumeParsingService.parseResume(file);         // 2. Parse the file
+
+        Profile profile = user.getProfile();                   // 3. Find existing profile or create new
         if (profile == null) {
             profile = new Profile();
         }
 
-        // 4. Map parsed data to Profile model
-        profile.setName(parsedData.getName());
+        profile.setName(parsedData.getName());                 // 4. Map parsed data to Profile model
         profile.setEmail(parsedData.getEmail());
         profile.setPhone(parsedData.getPhone());
         profile.setSkills(parsedData.getSkills());
@@ -96,11 +94,11 @@ public class UserService {
         profile.setExperience(parsedData.getExperience());
         profile.setResumeFileAddress(filePath);
 
-        // 5. Save profile
-        Profile savedProfile = profileRepository.save(profile);
 
-        // 6. Link profile to user and save user
-        user.setProfile(savedProfile);
+        Profile savedProfile = profileRepository.save(profile);  // 5. Save profile
+
+
+        user.setProfile(savedProfile);                           // 6. Link profile to user and save user
         userRepository.save(user);
 
         return savedProfile;
